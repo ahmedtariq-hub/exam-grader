@@ -41,9 +41,11 @@ new_total = 0.0
 for i, s in enumerate(scores):
     st.markdown(f"**{s['criterion']}**")
     st.write(s["feedback"])
+    mx = s.get("max_marks")
     m = st.number_input(
-        "Marks",
+        f"Marks (max {mx})" if mx is not None else "Marks",
         min_value=0.0,
+        max_value=float(mx) if mx is not None else None,
         value=float(s["marks"]),
         step=0.5,
         key=f"{choice}-{i}",

@@ -37,8 +37,13 @@ def init_db():
             conn.execute("ALTER TABLE answers ADD COLUMN pages_json TEXT")
 
 
-def save_result(student_id, grades, transcripts, pages=None):
+def save_result(student_id, grades, transcripts, pages=None, rubric=None):
     init_db()
+    maxes = {
+        (q.question_id, c.name): c.max_marks
+        for q in (rubric or [])
+        for c in q.criteria
+    }
     with get_conn() as conn:
         conn.execute(
             "INSERT OR IGNORE INTO students (student_id) VALUES (?)", (student_id,)
@@ -53,7 +58,12 @@ def save_result(student_id, grades, transcripts, pages=None):
                     student_id,
                     g.question_id,
                     transcripts.get(g.question_id, ""),
-                    json.dumps([s.model_dump() for s in g.scores]),
+                    json.dumps(
+                        [
+                            {**s.model_dump(), "max_marks": maxes.get((g.question_id, s.criterion))}
+                            for s in g.scores
+                        ]
+                    ),
                     g.total,
                     g.confidence,
                     status,

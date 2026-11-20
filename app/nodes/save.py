@@ -9,6 +9,7 @@ def save_node(state: GraderState) -> dict:
         state["grades"],
         state["transcripts"],
         state.get("page_images", []),
+        state.get("rubric", []),
     )
     print(f"Student {state['student_id']}: total marks = {total} (saved to database)")
     return {}
