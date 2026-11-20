@@ -1,7 +1,9 @@
+from app.db import save_result
 from app.state import GraderState
 
 
 def save_node(state: GraderState) -> dict:
     total = sum(g.total for g in state["grades"])
-    print(f"Student {state['student_id']}: total marks = {total}")
+    save_result(state["student_id"], state["grades"], state["transcripts"])
+    print(f"Student {state['student_id']}: total marks = {total} (saved to database)")
     return {}
