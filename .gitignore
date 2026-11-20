@@ -4,3 +4,4 @@ data/
 __pycache__/
 server.log
 test*.jpeg
+test*.png
