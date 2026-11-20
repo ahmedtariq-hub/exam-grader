@@ -1,0 +1,51 @@
+import json
+import sqlite3
+
+import streamlit as st
+
+DB = "data/grader.db"
+
+st.title("Teacher Review")
+
+conn = sqlite3.connect(DB)
+conn.row_factory = sqlite3.Row
+rows = conn.execute(
+    "SELECT * FROM answers WHERE status='pending_review'"
+).fetchall()
+
+if not rows:
+    st.success("Nothing to review.")
+    st.stop()
+
+labels = [f"{r['student_id']} - {r['question_id']}" for r in rows]
+choice = st.selectbox("Pending answers", labels)
+r = rows[labels.index(choice)]
+
+st.subheader("Transcription")
+st.text(r["transcript"])
+st.caption(f"AI total: {r['ai_total']} | confidence: {r['confidence']}")
+
+scores = json.loads(r["scores_json"])
+new_total = 0.0
+for i, s in enumerate(scores):
+    st.markdown(f"**{s['criterion']}**")
+    st.write(s["feedback"])
+    m = st.number_input(
+        "Marks",
+        min_value=0.0,
+        value=float(s["marks"]),
+        step=0.5,
+        key=f"{choice}-{i}",
+    )
+    new_total += m
+
+st.write(f"Teacher total: {new_total}")
+
+if st.button("Approve and save"):
+    conn.execute(
+        "UPDATE answers SET teacher_total=?, status='reviewed' "
+        "WHERE student_id=? AND question_id=?",
+        (new_total, r["student_id"], r["question_id"]),
+    )
+    conn.commit()
+    st.success("Saved")
