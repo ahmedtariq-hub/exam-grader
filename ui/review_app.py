@@ -1,4 +1,5 @@
 import json
+import os
 import sqlite3
 
 import streamlit as st
@@ -20,6 +21,16 @@ if not rows:
 labels = [f"{r['student_id']} - {r['question_id']}" for r in rows]
 choice = st.selectbox("Pending answers", labels)
 r = rows[labels.index(choice)]
+
+st.subheader("Scan")
+pages = json.loads(r["pages_json"]) if r["pages_json"] else []
+shown = False
+for p in pages:
+    if os.path.exists(p):
+        st.image(p)
+        shown = True
+if not shown:
+    st.info("No scan image saved for this answer.")
 
 st.subheader("Transcription")
 st.text(r["transcript"])

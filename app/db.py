@@ -28,12 +28,16 @@ def init_db():
                 confidence REAL,
                 status TEXT,
                 teacher_total REAL,
+                pages_json TEXT,
                 PRIMARY KEY (student_id, question_id)
             )"""
         )
+        cols = [r["name"] for r in conn.execute("PRAGMA table_info(answers)")]
+        if "pages_json" not in cols:
+            conn.execute("ALTER TABLE answers ADD COLUMN pages_json TEXT")
 
 
-def save_result(student_id, grades, transcripts):
+def save_result(student_id, grades, transcripts, pages=None):
     init_db()
     with get_conn() as conn:
         conn.execute(
@@ -42,7 +46,9 @@ def save_result(student_id, grades, transcripts):
         for g in grades:
             status = "pending_review" if g.confidence < REVIEW_THRESHOLD else "auto"
             conn.execute(
-                "INSERT OR REPLACE INTO answers VALUES (?,?,?,?,?,?,?,NULL)",
+                "INSERT OR REPLACE INTO answers "
+                "(student_id, question_id, transcript, scores_json, ai_total, "
+                "confidence, status, pages_json) VALUES (?,?,?,?,?,?,?,?)",
                 (
                     student_id,
                     g.question_id,
@@ -51,5 +57,6 @@ def save_result(student_id, grades, transcripts):
                     g.total,
                     g.confidence,
                     status,
+                    json.dumps(pages or []),
                 ),
             )
