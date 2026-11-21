@@ -28,6 +28,11 @@ def split_answers(raw_text: str, question_ids: list[str]) -> dict[str, str]:
 
 def split_node(state: GraderState) -> dict:
     ids = [r.question_id for r in state["rubric"]]
-    return {"transcripts": split_answers(state["raw_text"], ids)}
+    raw = state["raw_text"]
+    transcripts = split_answers(raw, ids)
+    clean = raw.replace("--- page break ---", "\n").strip()
+    if clean and not any(transcripts.values()):
+        return {"transcripts": {qid: clean for qid in ids}, "needs_review": ids}
+    return {"transcripts": transcripts}
 
 

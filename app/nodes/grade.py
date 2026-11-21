@@ -72,7 +72,10 @@ def grade_node(state: GraderState) -> dict:
     grades = []
     for rubric in state["rubric"]:
         answer = state["transcripts"].get(rubric.question_id, "")
-        grades.append(grade_answer(rubric, answer))
+        g = grade_answer(rubric, answer)
+        if rubric.question_id in state.get("needs_review", []):
+            g.confidence = 0.0
+        grades.append(g)
     return {"grades": grades}
 
 
