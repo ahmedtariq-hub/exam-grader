@@ -10,9 +10,15 @@ st.title("Teacher Review")
 
 conn = sqlite3.connect(DB)
 conn.row_factory = sqlite3.Row
-rows = conn.execute(
-    "SELECT * FROM answers WHERE status='pending_review'"
-).fetchall()
+mode = st.radio("Show", ["Pending review only", "All answers"], horizontal=True)
+if mode == "All answers":
+    rows = conn.execute(
+        "SELECT * FROM answers ORDER BY student_id, question_id"
+    ).fetchall()
+else:
+    rows = conn.execute(
+        "SELECT * FROM answers WHERE status='pending_review'"
+    ).fetchall()
 
 if not rows:
     st.success("Nothing to review.")
