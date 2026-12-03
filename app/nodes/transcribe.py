@@ -33,6 +33,7 @@ def transcribe_page(path: str) -> str:
     response = client.chat.completions.create(
         model=VISION_MODEL,
         temperature=0,
+        max_tokens=800,
         messages=[
             {
                 "role": "user",

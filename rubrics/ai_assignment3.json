@@ -1,0 +1,23 @@
+[
+  {"question_id": "Q1", "question_text": "What is a CNN, what are its components, and how is a convolution computed?", "model_answer": "A CNN is a deep learning model for grid-like data that uses learnable filters. Components: convolutional, pooling and fully connected layers. A 3x3 input with a 2x2 filter, stride 1, padding 0 gives a 2x2 output.",
+   "criteria": [
+     {"name": "CNN definition and importance", "max_marks": 4, "description": "Defines a CNN and explains why it matters (feature extraction, parameter sharing, translation invariance)"},
+     {"name": "Major components", "max_marks": 3, "description": "Explains convolutional, pooling and fully connected layers"},
+     {"name": "Convolution calculation", "max_marks": 3, "description": "Correct output size and a correct feature map calculation"}
+   ]},
+  {"question_id": "Q2", "question_text": "Fine-tuning LLMs and generative AI", "model_answer": "A general LLM lacks internal knowledge and may hallucinate. Fine-tuning trains on domain data. Challenges: data quality and privacy, cost and forgetting. Generative AI creates new content. LLMs use the Transformer architecture. Traditional AI classifies or predicts, generative AI creates.",
+   "criteria": [
+     {"name": "Why a general LLM is not enough and how fine-tuning helps", "max_marks": 4, "description": "Gives valid reasons and explains the benefits of fine-tuning"},
+     {"name": "Fine-tuning challenges", "max_marks": 2, "description": "Names two valid challenges"},
+     {"name": "Generative AI and LLM architecture", "max_marks": 2, "description": "Defines generative AI and explains the Transformer-based architecture and working principle"},
+     {"name": "Traditional AI vs generative AI", "max_marks": 2, "description": "Compares the two on several aspects"}
+   ]},
+  {"question_id": "Q3", "question_text": "Build a simple question-answering system comparing zero-shot and few-shot prompting", "model_answer": "Uses an open-source model run locally, a system prompt, zero-shot and few-shot prompting, working Python code, tests with five queries, and a comparison of the results.",
+   "criteria": [
+     {"name": "Model and system prompt", "max_marks": 2, "description": "Names a model and gives a suitable system prompt"},
+     {"name": "Zero-shot and few-shot explanation", "max_marks": 2, "description": "Explains both prompting methods correctly"},
+     {"name": "Source code", "max_marks": 2, "description": "Provides working, relevant Python code"},
+     {"name": "Testing with five queries", "max_marks": 2, "description": "Lists five queries with outputs"},
+     {"name": "Comparison of results", "max_marks": 2, "description": "Compares length, style, accuracy and instruction following with a conclusion"}
+   ]}
+]
