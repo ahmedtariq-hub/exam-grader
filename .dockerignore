@@ -1,0 +1,10 @@
+.venv
+.env
+.git
+data
+__pycache__
+*.log
+test*.png
+test*.jpeg
+test*.pdf
+server.log

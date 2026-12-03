@@ -1,10 +1,11 @@
 import json
+import os
 from pathlib import Path
 
 import requests
 import streamlit as st
 
-API = "http://127.0.0.1:8000/grade"
+API = os.getenv("API_URL", "http://127.0.0.1:8000/grade")
 RUBRIC_DIR = Path("rubrics")
 
 st.title("Exam Grader")

@@ -1,0 +1,29 @@
+services:
+  backend:
+    build: .
+    image: exam-grader
+    env_file: .env
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./data:/app/data
+
+  upload:
+    image: exam-grader
+    depends_on:
+      - backend
+    environment:
+      - API_URL=http://backend:8000/grade
+    command: streamlit run ui/streamlit_app.py --server.port 8502 --server.address 0.0.0.0 --server.headless true
+    ports:
+      - "8502:8502"
+
+  review:
+    image: exam-grader
+    depends_on:
+      - backend
+    command: streamlit run ui/review_app.py --server.port 8501 --server.address 0.0.0.0 --server.headless true
+    ports:
+      - "8501:8501"
+    volumes:
+      - ./data:/app/data
