@@ -56,3 +56,43 @@ To be added. The plan is to compare AI marks with a teacher's independent marks 
 - Handwriting transcription can make mistakes, which is why low-confidence answers go to a teacher.
 - Splitting needs students to write question numbers. Otherwise the paper is flagged for review.
 - Free-tier prompts may be used by the provider, so only anonymised or consented papers should be used.
+
+## Rubrics
+
+A rubric is the marking scheme for one exam: for each question, the marks and what earns them. Save it once as a JSON file in the rubrics folder (see rubrics/ai_assignment3.json for an example). Each file appears in the Exam dropdown on the upload page, so the rubric is never pasted again for each student.
+
+## Run with Docker
+
+1. Put your key in a file named .env (GROQ_API_KEY=your_key_here). The key is read at run time and is never stored in the image.
+2. Build and start the backend, the upload page and the review screen:
+
+        docker compose build
+        docker compose up
+
+3. Open the upload page at http://localhost:8502 and the teacher review screen at http://localhost:8501.
+
+Results, scans and the database are saved in the data folder on your machine, so they survive restarts.
+
+## Handling split errors
+
+If the vision model drops a handwritten heading such as Question 2, the splitter tries to recover it from the restart of a numbered list. Any question that was empty or recovered this way is sent to the teacher for review.
+
+## Rubrics
+
+A rubric is the marking scheme for one exam: for each question, the marks and what earns them. Save it once as a JSON file in the rubrics folder (see rubrics/ai_assignment3.json for an example). Each file appears in the Exam dropdown on the upload page, so the rubric is never pasted again for each student.
+
+## Run with Docker
+
+1. Put your key in a file named .env (GROQ_API_KEY=your_key_here). The key is read at run time and is never stored in the image.
+2. Build and start the backend, the upload page and the review screen:
+
+        docker compose build
+        docker compose up
+
+3. Open the upload page at http://localhost:8502 and the teacher review screen at http://localhost:8501.
+
+Results, scans and the database are saved in the data folder on your machine, so they survive restarts.
+
+## Handling split errors
+
+If the vision model drops a handwritten heading such as Question 2, the splitter tries to recover it from the restart of a numbered list. Any question that was empty or recovered this way is sent to the teacher for review.
