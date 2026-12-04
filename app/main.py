@@ -8,6 +8,9 @@ from pathlib import Path
 from fastapi import FastAPI, File, Form, UploadFile
 
 from app.graph import build_graph
+from app.nodes.preprocess import preprocess_node
+from app.nodes.transcribe import transcribe_page
+from app.rubric_draft import draft_rubric
 from app.schemas import QuestionRubric
 
 app = FastAPI(title="Exam Grader")
@@ -52,5 +55,16 @@ def grade_paper(
     }
 
 
+@app.post("/draft-rubric")
+def draft_rubric_endpoint(files: list[UploadFile] = File(...)):
+    paths = []
+    for f in files:
+        suffix = Path(f.filename).suffix.lower()
+        path = UPLOAD_DIR / f"paper_{uuid.uuid4().hex[:8]}{suffix}"
+        with open(path, "wb") as out:
+            shutil.copyfileobj(f.file, out)
+        paths.append(str(path))
 
-
+    cleaned = preprocess_node({"page_images": paths})["page_images"]
+    text = "\n".join(transcribe_page(p) for p in cleaned)
+    return {"paper_text": text, "questions": draft_rubric(text)}

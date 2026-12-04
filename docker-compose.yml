@@ -17,6 +17,8 @@ services:
     command: streamlit run ui/streamlit_app.py --server.port 8502 --server.address 0.0.0.0 --server.headless true
     ports:
       - "8502:8502"
+    volumes:
+      - ./rubrics:/app/rubrics
 
   review:
     image: exam-grader
